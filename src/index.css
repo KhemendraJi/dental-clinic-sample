@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+/* ── Design tokens ──────────────────────────────────────────────────────────
+   One ground (porcelain mint), one ink (deep pine), one owned hue (tangerine),
+   plus a mint tint for use on dark fields. Everything else is a tonal step.
+   Fonts: Zodiak (display) + Switzer (text), both self-hosted from Fontshare
+   under the free ITF Free Font Licence (see README → Licences).             */
+@theme {
+  --color-ground: #f1f4ee;
+  --color-paper: #fafbf7;
+  --color-ink: #0e2a25;
+  --color-ink-soft: #3d5750;
+  --color-pine: #0e2a25;
+  --color-pine-deep: #09201c;
+  --color-mint: #bfe6d2;
+  --color-mint-soft: #d9efe2;
+  --color-tangerine: #ff6b3d;
+  --color-tangerine-soft: #ffd9cc;
+  --color-error: #a8240d;
+  --color-line: #d3dcd2;
+  --color-line-dark: #24443d;
+
+  --font-display: "Zodiak", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Switzer", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+  --text-hero: clamp(2.55rem, 6.4vw, 6rem);
+  --text-section: clamp(2rem, 4.3vw, 3.9rem);
+  --text-sub: clamp(1.5rem, 2.4vw, 2.1rem);
+  --text-lead: clamp(1.05rem, 1.35vw, 1.25rem);
+}
+
+@font-face {
+  font-family: "Zodiak";
+  src: url("/fonts/zodiak-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zodiak";
+  src: url("/fonts/zodiak-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zodiak";
+  src: url("/fonts/zodiak-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/switzer-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/switzer-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/switzer-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  /* Lenis takes over smooth scrolling only when motion is allowed. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-tangerine);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-mint);
+  }
+  /* Offset for the sticky header (72px) plus a little air. Used by native anchor jumps,
+     Lenis, and scrollIntoView. */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding-inline: 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.975rem;
+    line-height: 1;
+    text-align: center;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+    cursor: pointer;
+  }
+  .btn svg {
+    flex: none;
+  }
+  .btn-primary {
+    background-color: var(--color-tangerine);
+    color: var(--color-ink);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-ink);
+    color: var(--color-ground);
+  }
+  .btn-dark {
+    background-color: var(--color-ink);
+    color: var(--color-ground);
+  }
+  .btn-dark:hover {
+    background-color: var(--color-tangerine);
+    color: var(--color-ink);
+  }
+  .btn-outline {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
+    color: var(--color-ink);
+    background-color: transparent;
+  }
+  .btn-outline:hover {
+    background-color: var(--color-ink);
+    color: var(--color-ground);
+    border-color: var(--color-ink);
+  }
+  .btn-ghost-light {
+    border: 1px solid color-mix(in srgb, var(--color-mint) 45%, transparent);
+    color: var(--color-mint);
+    background-color: transparent;
+  }
+  .btn-ghost-light:hover {
+    background-color: var(--color-mint);
+    color: var(--color-ink);
+    border-color: var(--color-mint);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+  .section-label::before {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .on-dark .section-label {
+    color: var(--color-mint);
+  }
+
+  .card {
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: 1.75rem;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--color-ink);
+  }
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    background-color: var(--color-paper);
+    padding: 0.7rem 1rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .field::placeholder {
+    color: #5d716b;
+  }
+  .field:focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    border-color: var(--color-ink);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-error);
+    border-width: 2px;
+  }
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230E2A25' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.75rem;
+  }
+}
+
+/* ── Signature marquee (treatments ticker) ────────────────────────────────── */
+.marquee {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+  animation-play-state: paused; /* runs only while the strip is on screen */
+  will-change: transform;
+}
+.marquee[data-running="true"] .marquee-track {
+  animation-play-state: running;
+}
+.marquee[data-paused="true"] .marquee-track,
+.marquee[data-running="false"] .marquee-track {
+  animation-play-state: paused;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Decorative smile-arc line ────────────────────────────────────────────── */
+.arc-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: arc-draw 1.8s var(--ease-expo) 0.35s forwards;
+}
+@keyframes arc-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Reduced motion: designed static state ────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .arc-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Skip link: hidden until it receives keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  background: var(--color-tangerine);
+  color: var(--color-ink);
+  font-weight: 600;
+  padding: 0.85rem 1.25rem;
+  border-radius: 999px;
+  transition: transform 0.15s ease;
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* FAQ accordion */
+details.faq > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.faq > summary::-webkit-details-marker {
+  display: none;
+}
+details.faq[open] .faq-plus {
+  transform: rotate(45deg);
+}
+details.faq[open] .faq-q {
+  color: var(--color-ink);
+}
